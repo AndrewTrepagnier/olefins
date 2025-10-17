@@ -1,0 +1,37 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:OlefinsDashboard"
+        x:Class="OlefinsDashboard.MainWindow"
+        Title="Olefins Unit Dashboard"
+        Width="1000" Height="600"
+        Background="#2E3B4E"
+        WindowStartupLocation="CenterScreen">
+
+  <StackPanel Margin="20">
+    <TextBlock Text="OLEFINS UNIT HEALTH METRICS"
+               Foreground="#00FF00"
+               FontSize="26"
+               FontWeight="Bold"
+               HorizontalAlignment="Center"
+               Margin="0,0,0,20"/>
+
+    <!--  Working ListBox -->
+    <ListBox x:Name="MetricsList"
+             Background="White"
+             Foreground="Black"
+             FontSize="14"
+             Height="400"
+             Margin="0,10,0,0">
+      <ListBox.ItemTemplate>
+        <DataTemplate>
+          <StackPanel Orientation="Horizontal">
+            <TextBlock Text="{Binding Name}" Width="100" Margin="5"/>
+            <TextBlock Text="{Binding FeedRate}" Width="80" Margin="5"/>
+            <TextBlock Text="{Binding WaterChemistry}" Width="120" Margin="5"/>
+            <TextBlock Text="{Binding O2}" Width="60" Margin="5"/>
+          </StackPanel>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+  </StackPanel>
+</Window>
